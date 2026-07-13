@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+    Assignment 1 : Professional Dashboard Webpage Using Basic HTML Tags
+    Course       : 23IT721 – Full Stack Development Laboratory
+    Student      : Thiruchenthill S P
+    Roll No      : 2303717620521056
+    Application  : SoleSphere – Sneaker Shop Dashboard
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SoleSphere Sneaker Shop – FSD Assignment 1 Dashboard by Thiruchenthill S P">
+    <title>SoleSphere | Assignment 1 – Dashboard</title>
+    <style>
+        /* ── Design System ── */
+        :root {
+            --bg:       #0f172a;
+            --surface:  #1e293b;
+            --border:   rgba(255,255,255,0.08);
+            --primary:  #3b82f6;
+            --secondary:#10b981;
+            --accent:   #f43f5e;
+            --text:     #f1f5f9;
+            --muted:    #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.7; }
+
+        /* ── Wrapper ── */
+        .wrap { max-width: 980px; margin: 24px auto; background: var(--surface); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+
+        /* ── HEADER ── */
+        header { background: linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%); padding: 28px 35px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+        .h-logo { font-size: 2.8em; background: rgba(59,130,246,0.15); padding: 12px; border-radius: 12px; border: 1px solid rgba(59,130,246,0.3); }
+        .h-text h1 { font-size: 1.9em; font-weight: 700; color: var(--text); }
+        .h-text p  { font-size: 0.9em; color: #93c5fd; font-style: italic; margin-top: 3px; }
+        .h-badge { margin-left: auto; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 10px; padding: 12px 18px; font-size: 0.85em; line-height: 1.8; color: #cbd5e1; text-align: right; }
+        .h-badge strong { color: #93c5fd; }
+
+        /* ── CLOCK BAR ── */
+        .clock-bar { background: #0f172a; border-bottom: 1px solid var(--border); padding: 9px 35px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .clock-time { font-size: 1.45em; font-weight: 800; color: var(--primary); letter-spacing: 2px; font-variant-numeric: tabular-nums; font-family: 'Courier New', monospace; }
+        .clock-date { font-size: 0.82em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+        .clock-day  { display: inline-block; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; }
+
+        /* ── NAV ── */
+        nav { background: #0f172a; border-bottom: 1px solid var(--border); }
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; }
+        nav ul li a { display: block; color: var(--muted); text-decoration: none; padding: 14px 18px; font-weight: 600; font-size: 0.88em; letter-spacing: 0.3px; transition: color 0.2s, background 0.2s; }
+        nav ul li a:hover { background: rgba(59,130,246,0.1); color: #93c5fd; }
+
+        /* ── MARQUEE BANNER ── */
+        .marquee-bar { background: rgba(245,158,11,0.1); border-bottom: 1px solid rgba(245,158,11,0.2); padding: 10px 20px; color: #fbbf24; font-size: 0.88em; font-weight: 600; }
+
+        /* ── MAIN ── */
+        main { padding: 32px 35px; }
+
+        /* ── Section heading ── */
+        .s-head { font-size: 1.2em; font-weight: 700; color: var(--primary); border-left: 4px solid var(--primary); padding-left: 12px; margin-bottom: 18px; }
+
+        /* ── Welcome section ── */
+        #home { margin-bottom: 35px; }
+        .welcome-card { background: rgba(15,23,42,0.6); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 16px; }
+        .welcome-card p { color: #cbd5e1; font-size: 0.97em; }
+        .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+        @media(max-width:580px){ .mv-grid { grid-template-columns: 1fr; } }
+        .mv-box { background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); border-radius: 8px; padding: 18px; }
+        .mv-box h3 { color: var(--secondary); margin-bottom: 8px; font-size: 1em; }
+        .mv-box p  { color: var(--muted); font-size: 0.92em; }
+
+        /* ── Stats cards ── */
+        #dashboard { margin-bottom: 35px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 14px; }
+        .stat-card { background: rgba(15,23,42,0.6); border: 1px solid var(--border); border-radius: 10px; padding: 20px 14px; text-align: center; }
+        .stat-card:hover { border-color: var(--primary); }
+        .stat-title { font-size: 0.75em; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; margin-bottom: 8px; }
+        .stat-value { font-size: 1.7em; font-weight: 800; color: var(--primary); }
+
+        /* ── Features list ── */
+        #features { margin-bottom: 35px; }
+        ul.feat-list { padding-left: 0; list-style: none; }
+        ul.feat-list li { background: rgba(15,23,42,0.5); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; color: #cbd5e1; font-size: 0.95em; }
+        ul.feat-list li::before { content: "→ "; color: var(--primary); font-weight: 700; }
+
+        /* ── Services ordered list ── */
+        #services { margin-bottom: 35px; }
+        ol.svc-list { padding-left: 22px; }
+        ol.svc-list li { color: #cbd5e1; padding: 6px 0; font-size: 0.95em; }
+        ol.svc-list li::marker { color: var(--secondary); font-weight: 700; }
+
+        /* ── Table ── */
+        #reports { margin-bottom: 35px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.92em; }
+        th { background: rgba(59,130,246,0.1); color: var(--primary); font-weight: 700; text-transform: uppercase; font-size: 0.78em; letter-spacing: 0.5px; }
+        tr:hover td { background: rgba(59,130,246,0.04); }
+
+        /* ── Registration form ── */
+        #register { margin-bottom: 35px; }
+        .form-wrap { background: rgba(15,23,42,0.5); border: 1px solid var(--border); border-radius: 10px; padding: 26px; max-width: 600px; }
+        .fg { margin-bottom: 16px; display: flex; flex-direction: column; }
+        .fg label { font-size: 0.85em; font-weight: 600; margin-bottom: 7px; color: #cbd5e1; }
+        .fg input, .fg textarea { background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 10px 13px; color: var(--text); font-size: 0.93em; font-family: inherit; outline: none; }
+        .fg input:focus, .fg textarea:focus { border-color: var(--primary); }
+        .radio-grp { display: flex; gap: 20px; margin-top: 4px; }
+        .radio-grp label { font-weight: normal; display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 0.93em; }
+        input[type="radio"] { accent-color: var(--primary); width: 15px; height: 15px; }
+        .btn-row { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+        .btn { padding: 11px 24px; border: none; border-radius: 6px; font-weight: 700; font-size: 0.9em; cursor: pointer; }
+        .btn-submit { background: var(--primary); color: #fff; }
+        .btn-submit:hover { background: #2563eb; }
+        .btn-reset  { background: #334155; color: #cbd5e1; }
+        .btn-reset:hover { background: #475569; }
+
+        /* ── Contact ── */
+        #contact { margin-bottom: 30px; }
+        .contact-card { background: rgba(15,23,42,0.5); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; color: #cbd5e1; line-height: 2.1; font-size: 0.95em; }
+        .contact-card a { color: var(--primary); text-decoration: none; }
+
+        /* ── FOOTER ── */
+        footer { background: #0f172a; border-top: 1px solid var(--border); padding: 22px 35px; text-align: center; color: var(--muted); font-size: 0.88em; line-height: 1.9; }
+        footer strong { color: #93c5fd; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+
+    <!-- HEADER -->
+    <header>
+        <div class="h-logo">👟</div>
+        <div class="h-text">
+            <h1>SoleSphere Sneaker Shop</h1>
+            <p>Step into the Future — Professional Dashboard</p>
+        </div>
+        <div class="h-badge">
+            <div><strong>Student:</strong> Thiruchenthill S P</div>
+            <div><strong>Roll No:</strong> 2303717620521056</div>
+            <div><strong>Assignment:</strong> 1 – Basic HTML</div>
+        </div>
+    </header>
+
+    <!-- CLOCK BAR -->
+    <div class="clock-bar">
+        <div>
+            <span class="clock-day" id="a1-day">---</span>
+            <span class="clock-date" id="a1-date" style="margin-left:8px;">--- --, ----</span>
+        </div>
+        <div class="clock-time" id="a1-time">--:--:--</div>
+    </div>
+
+    <!-- NAV -->
+    <nav>
+        <ul>
+            <li><a href="index.html#home">🏠 Home</a></li>
+            <li><a href="index.html#dashboard">📊 Dashboard</a></li>
+            <li><a href="index.html#features">⚡ Features</a></li>
+            <li><a href="index.html#services">🛠 Services</a></li>
+            <li><a href="reports.html">📋 Reports</a></li>
+            <li><a href="index.html#contact">📞 Contact</a></li>
+            <li><a href="#">🔓 Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- MARQUEE -->
+    <div class="marquee-bar">
+        <marquee scrollamount="4">🔥 New Drop: Nike Air Max 2025 — Pre-order Now! &nbsp;|&nbsp; Special 20% Off on Adidas Ultraboost 22 with code BOOST20 &nbsp;|&nbsp; Custom Sole Engravings available this weekend!</marquee>
+    </div>
+
+    <main>
+
+        <!-- REPORTS TABLE -->
+        <section id="reports" style="min-height: 50vh;">
+            <h2 class="s-head">System Modules</h2>
+            <table>
+                <thead>
+                    <tr><th>Module ID</th><th>Module Name</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>MOD-01</td><td>Catalog Interface</td><td>Handles lists and details of sneaker stock inventory.</td></tr>
+                    <tr><td>MOD-02</td><td>Cart Sandbox</td><td>Powers drag-and-drop wishlists and local storage syncs.</td></tr>
+                    <tr><td>MOD-03</td><td>Database Layer</td><td>Coordinates client form submissions with backend queries.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>👟 <strong>SoleSphere Sneaker Shop</strong> — Assignment 1: Professional Dashboard Using Basic HTML</p>
+        <p>Developed by <strong>Thiruchenthill S P</strong> | Roll No: <strong>2303717620521056</strong> | Chennai Institute of Technology</p>
+        <p>Course: <strong>23IT721 – Full Stack Development Laboratory</strong> &nbsp;|&nbsp; &copy; 2026 SoleSphere. All rights reserved.</p>
+    </footer>
+
+</div>
+
+<script>
+/* ── LIVE CLOCK ── */
+var DAYS  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS= ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function tickA1(){
+    var n = new Date();
+    var pad = function(x){ return String(x).padStart(2,'0'); };
+    document.getElementById('a1-time').textContent = pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+    document.getElementById('a1-day').textContent  = DAYS[n.getDay()];
+    document.getElementById('a1-date').textContent = MONTHS[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear();
+}
+tickA1(); setInterval(tickA1, 1000);
+</script>
+</body>
+</html>

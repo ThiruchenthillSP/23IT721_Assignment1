@@ -38,6 +38,12 @@
         .h-badge { margin-left: auto; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 10px; padding: 12px 18px; font-size: 0.85em; line-height: 1.8; color: #cbd5e1; text-align: right; }
         .h-badge strong { color: #93c5fd; }
 
+        /* ── CLOCK BAR ── */
+        .clock-bar { background: #0f172a; border-bottom: 1px solid var(--border); padding: 9px 35px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .clock-time { font-size: 1.45em; font-weight: 800; color: var(--primary); letter-spacing: 2px; font-variant-numeric: tabular-nums; font-family: 'Courier New', monospace; }
+        .clock-date { font-size: 0.82em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+        .clock-day  { display: inline-block; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; font-size: 0.75em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; }
+
         /* ── NAV ── */
         nav { background: #0f172a; border-bottom: 1px solid var(--border); }
         nav ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; }
@@ -133,6 +139,15 @@
             <div><strong>Assignment:</strong> 1 – Basic HTML</div>
         </div>
     </header>
+
+    <!-- CLOCK BAR -->
+    <div class="clock-bar">
+        <div>
+            <span class="clock-day" id="a1-day">---</span>
+            <span class="clock-date" id="a1-date" style="margin-left:8px;">--- --, ----</span>
+        </div>
+        <div class="clock-time" id="a1-time">--:--:--</div>
+    </div>
 
     <!-- NAV -->
     <nav>
@@ -270,5 +285,19 @@
     </footer>
 
 </div>
+
+<script>
+/* ── LIVE CLOCK ── */
+var DAYS  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS= ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function tickA1(){
+    var n = new Date();
+    var pad = function(x){ return String(x).padStart(2,'0'); };
+    document.getElementById('a1-time').textContent = pad(n.getHours())+':'+pad(n.getMinutes())+':'+pad(n.getSeconds());
+    document.getElementById('a1-day').textContent  = DAYS[n.getDay()];
+    document.getElementById('a1-date').textContent = MONTHS[n.getMonth()]+' '+n.getDate()+', '+n.getFullYear();
+}
+tickA1(); setInterval(tickA1, 1000);
+</script>
 </body>
 </html>
